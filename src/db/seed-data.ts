@@ -99,9 +99,12 @@ const countReportSchema: Field[] = [
   { kind: "number", id: "workforce", label: "Workforce" },
   { kind: "number", id: "converts", label: "Converts" },
   { kind: "number", id: "firstTimers", label: "First Timers" },
+  { kind: "number", id: "extension", label: "Extension" },
   { kind: "number", id: "total", label: "Total" },
   { kind: "list", id: "present", label: "Those Present" },
   { kind: "list", id: "convertsList", label: "Converts" },
+  { kind: "list", id: "firstTimersList", label: "First Timers" },
+  { kind: "list", id: "extensionList", label: "Extension" },
   { kind: "list", id: "absent", label: "Those Not Present" },
 ];
 
@@ -114,6 +117,7 @@ Females = {{females}}
 Workforce = {{workforce}}
 Converts = {{converts}}
 First timers = {{firstTimers}}
+Extension = {{extension}}
 Total = {{total}}
 
 
@@ -131,12 +135,28 @@ None
 None
 {{/each}}
 
+*FirstTimers*
+{{#each firstTimersList}}
+{{inc @index}}. {{this}}
+{{else}}
+None
+{{/each}}
+
+*Extension*
+{{#each extensionList}}
+{{inc @index}}. {{this}}
+{{else}}
+None
+{{/each}}
+
 *Those not present*
 {{#each absent}}
 {{inc @index}}. {{this}}
 {{else}}
 None
 {{/each}}
+
+Thank you sir.
 `;
 
 export const seedTemplates = [
